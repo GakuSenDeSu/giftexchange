@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>戳戳樂交換禮物</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140b0d);--ink:light-dark(#22191a,#f6ecec);--mute:light-dark(#6b5a5c,#bba9ab);--red:#b5162f;--deep:light-dark(#8e0f23,#4f0914);--gold:#f2c230;--card:light-dark(#f8f2f2,#21141a);--line:light-dark(#e7dadb,#3b282d);--green:light-dark(#17603f,#62c794)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button,select,textarea{font:inherit}
+button{min-height:44px;border-radius:10px;border:0;padding:0 18px;font-weight:700;cursor:pointer;background:var(--red);color:#fff}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+h2{font-size:18px;margin:0 0 10px}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;padding:22px 0 18px}
+header h1{font-size:clamp(30px,7vw,46px);line-height:1.05;margin:0;font-weight:900;letter-spacing:.02em}
+header p{margin:6px 0 0;color:#f5d6db;font-size:15px}
+#conn{font-size:13px;color:#f5d6db}
+</style>
+<header><div class="wrap">
+<h1>戳戳樂交換禮物</h1>
+<p>2026 耶誕聚餐・即時戰況 <span id="conn">・連線中…</span></p>
+</div></header>
+
+<style>
+#status{background:var(--red);color:#fff;padding:18px 0 20px}
+#status .round{font-size:14px;color:#fde3e7}
+#status .big{font-size:clamp(24px,6vw,36px);font-weight:900;line-height:1.15;margin:4px 0}
+#status .sub{font-size:17px}
+#status .next{margin-top:12px;padding:12px 14px;background:rgba(0,0,0,.22);border-radius:12px;font-size:17px}
+#status .next b{color:var(--gold)}
+#status .note{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--gold);color:#3a2600;font-weight:700;font-size:16px}
+#status .act{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px}
+#status .act button{background:var(--gold);color:#3a2600;font-size:18px;min-height:52px}
+.gold{color:var(--gold)}
+</style>
+<section id="status"><div class="wrap" id="statusIn"><div class="big">載入中…</div></div></section>
+
+<style>
+#board{padding:18px 0 8px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.cell{position:relative;aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;padding:4px;min-height:0;font-size:22px;background:radial-gradient(circle at 50% 42%,#d42a44 0 38%,#a8122a 39% 100%);color:var(--gold);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14)}
+.cell.on{box-shadow:0 0 0 3px var(--gold);animation:glow 1.6s ease-in-out infinite}
+.cell.lock{opacity:.35}
+.cell.open{background:var(--card);color:var(--mute);box-shadow:inset 0 0 0 2px var(--line);font-size:13px}
+.cell.open .nm{color:var(--ink);font-size:13px;font-weight:700;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.cell.just{box-shadow:0 0 0 3px var(--green);animation:pop .5s ease-out}
+@keyframes glow{50%{box-shadow:0 0 0 3px var(--gold),0 0 14px 2px rgba(242,194,48,.7)}}
+@keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.08)}}
+#legend{font-size:13px;margin-top:10px}
+</style>
+<section id="board"><div class="wrap">
+<h2 id="gridTitle">格子</h2>
+<div id="grid"></div>
+<div id="legend" class="mute">紅色格子還沒被戳；白色格子已經翻開，上面寫著是誰。</div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;padding:16px 0}
+.box{background:var(--card);border-radius:14px;padding:14px 16px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);font-size:15px}
+.chip.s{border-color:var(--red);color:var(--red);font-weight:700}
+.arrow{color:var(--mute);font-size:13px}
+#left .chip{margin:0 6px 6px 0}
+</style>
+<section><div class="wrap two">
+<div class="box"><h2>這一輪的接龍</h2><div id="chain" class="chain mute">還沒開始</div><p class="mute" style="font-size:13px;margin:8px 0 0">箭頭是禮物的方向：「A → B」代表 A 送禮給 B。</p></div>
+<div class="box"><h2 id="leftTitle">還沒輪到的人</h2><div id="left" class="mute">—</div></div>
+</div></section>
+
+<style>
+#rules{padding:4px 0 8px}
+details{background:var(--card);border-radius:14px;padding:4px 16px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+#rules ol{padding-left:22px;margin:4px 0 14px}
+#rules li{margin:6px 0}
+</style>
+<section id="rules"><div class="wrap"><details id="ruleBox"><summary>玩法說明（點開）</summary>
+<ol>
+<li>每一格底下藏著一位玩家的名字，格子上的號碼方便大家確認戳哪一格。</li>
+<li>主管先上台戳一格。翻出來的人要<b>帶自己的禮物上台，送給戳格子的人</b>。</li>
+<li>送完之後，戳格子的人下台，換剛剛送禮的人戳下一格，就這樣一直接龍下去。</li>
+<li>如果戳到的是<b>這一輪起點</b>（第一輪是主管）的格子，起點的人送禮給戳格子的人，這一輪就結束。兩個人一起下台。</li>
+<li>主持人用系統隨機抽一位還沒輪到的人，上台當下一輪的起點，再開始新的接龍。</li>
+<li>每個人都只會送一次、收一次。不會戳到自己（系統會鎖住）。</li>
+<li>如果只剩兩個人，他們就是互相交換禮物。系統會在畫面上寫清楚順序。</li>
+</ol></details></div></section>
+
+<style>
+#logSec{padding:14px 0 8px}
+#log{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+#log li{display:flex;gap:10px;align-items:baseline;padding:8px 12px;background:var(--card);border-radius:10px;font-size:15px}
+#log .n{color:var(--mute);font-size:13px;flex:none;white-space:nowrap}
+</style>
+<section id="logSec"><div class="wrap"><h2>送禮紀錄</h2><ol id="log"><li class="mute">還沒有人送禮</li></ol></div></section>
+
+<style>
+footer{padding:20px 0 40px;border-top:1px solid var(--line);margin-top:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,textarea{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px;min-height:44px}
+textarea{width:100%;min-height:180px}
+#host{margin-top:16px}
+#host .box{margin-top:10px}
+label{font-weight:700}
+</style>
+<footer><div class="wrap">
+<div class="row"><label for="me">我是</label><select id="me"><option value="">（只看戰況）</option></select>
+<span class="mute" style="font-size:13px">輪到你時，可以直接在自己手機上戳格子</span></div>
+<div class="row" style="margin-top:14px"><button class="ghost" id="hostBtn">主持人模式</button></div>
+<div id="host" hidden>
+  <div class="box" id="setup">
+    <h2>開場設定</h2>
+    <p class="mute" style="margin-top:0">每行貼一位玩家的名字（主管也要列進去）。按「開始」後會隨機把名字藏進格子裡。</p>
+    <textarea id="names" placeholder="一行一個名字"></textarea>
+    <div class="row" style="margin-top:10px"><label for="boss">開場主管</label><select id="boss"></select><span id="cnt" class="mute"></span></div>
+    <div class="row" style="margin-top:12px"><button id="startBtn">開始遊戲</button><span id="setupErr" style="color:var(--red);font-weight:700"></span></div>
+  </div>
+  <div class="box" id="ctrl" hidden>
+    <h2>主持人工具</h2>
+    <p class="mute" style="margin-top:0">玩家沒帶手機上台時，直接在你的手機上幫他戳格子就好。</p>
+    <div class="row"><button class="ghost" id="undoBtn">復原上一步</button><button class="ghost" id="resetBtn">重新設定遊戲</button></div>
+  </div>
+</div>
+</div></footer>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(20,5,8,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov[hidden]{display:none}
+.dlg{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px;max-width:420px;width:100%}
+.dlg p{font-size:18px;margin:0 0 16px}
+.dlg .row{justify-content:flex-end}
+#spin{font-size:clamp(34px,10vw,60px);font-weight:900;color:var(--gold);text-align:center}
+#spinCap{color:#fff;text-align:center;font-size:18px;margin-bottom:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 16px;border-radius:12px;z-index:10;max-width:90vw}
+</style>
+<div class="ov" id="dlgOv" hidden><div class="dlg" role="dialog" aria-modal="true"><p id="dlgMsg"></p><div class="row"><button class="ghost" id="dlgNo">取消</button><button id="dlgYes">確定</button></div></div></div>
+<div class="ov" id="spinOv" hidden><div><div id="spinCap">隨機抽下一輪起點…</div><div id="spin"></div></div></div>
+<div id="toast" hidden></div>
+
+<script>
+// ===== 把 Firebase 專案設定貼在這裡（Firebase 主控台 → 專案設定 → 你的應用程式 → firebaseConfig）=====
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyC3_b_GP06CpWc0AJKnf0Sco1oOtF3VrlQ",
+  authDomain: "gift-exchange-b9dde.firebaseapp.com",
+  databaseURL: "https://gift-exchange-b9dde-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "gift-exchange-b9dde",
+  storageBucket: "gift-exchange-b9dde.firebasestorage.app",
+  messagingSenderId: "603808583364",
+  appId: "1:603808583364:web:f230cea522c64374f40391"
+};
+// =====================================================================================
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref as dbRef, onValue, set as dbSet, remove as dbRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+{
+/*LOGIC-START*/
+const G = {
+  clone(s){ return JSON.parse(JSON.stringify(s)); },
+  hidden(s){ return s.cells.map((_,i)=>i).filter(i=>!s.open[i]); },
+  cellOf(s,name){ return s.cells.indexOf(name); },
+  allowed(s){
+    if(s.phase!=='pick') return [];
+    const own=G.cellOf(s,s.picker), st=G.cellOf(s,s.starter);
+    let a=G.hidden(s).filter(i=>i!==own);
+    // 不要讓最後一人落單：還剩起點＋另一格時，先戳另一格
+    if(s.picker!==s.starter && a.length===2 && a.includes(st)) a=a.filter(i=>i!==st);
+    return a;
+  },
+  setup(names,boss,rand=Math.random){
+    const cells=names.slice();
+    for(let i=cells.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]];}
+    return {v:1,cells,open:cells.map(()=>false),round:1,starter:boss,picker:boss,phase:'pick',log:[],last:null,drawAt:0,drawPool:[]};
+  },
+  pick(s,i){
+    if(!G.allowed(s).includes(i)) throw new Error('這格不能選');
+    const giver=s.cells[i], receiver=s.picker;
+    s.open[i]=true;
+    const closed = giver===s.starter;
+    s.log.push({r:s.round,from:giver,to:receiver,cell:i+1});
+    s.last={from:giver,to:receiver,cell:i+1,closed};
+    if(closed) s.phase = G.hidden(s).length ? 'roundOver' : 'done';
+    else s.picker=giver;
+    return s;
+  },
+  draw(s,rand=Math.random,now=Date.now()){
+    if(s.phase!=='roundOver') throw new Error('現在不能抽');
+    const pool=G.hidden(s).map(i=>s.cells[i]);
+    const who=pool[Math.floor(rand()*pool.length)];
+    s.round+=1; s.starter=who; s.picker=who; s.phase='pick'; s.last=null; s.drawAt=now;
+    s.drawPool=pool.slice().sort(()=>rand()-.5);
+    return s;
+  }
+};
+/*LOGIC-END*/
+
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const zh=(a,b)=>a.localeCompare(b,'zh-Hant');
+
+let S=null, loaded=false, ref=null, uid=null, hostWant=ls.get('pk_host')==='1', host=false, me=ls.get('pk_me')||'';
+function calcHost(){host = S ? (!!uid && S.host===uid) : hostWant;}
+let seenDraw=null, firstSnap=true, prevOpen=null, justCell=-1;
+
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500);}
+
+function ask(msg){return new Promise(res=>{$('dlgMsg').textContent=msg;$('dlgOv').hidden=false;$('dlgYes').focus();
+  const done=v=>{$('dlgOv').hidden=true;$('dlgYes').onclick=$('dlgNo').onclick=null;res(v)};
+  $('dlgYes').onclick=()=>done(true);$('dlgNo').onclick=()=>done(false);});}
+
+let saving=Promise.resolve();
+function save(n){
+  saving=saving.then(async()=>{
+    if(!ref){toast('還沒連上即時資料');return;}
+    try{await dbSet(ref,n);}catch(e){toast('沒有寫入權限：請主持人幫你按');}
+  });
+  return saving;
+}
+function strip(s){const c=G.clone(s);delete c.hist;return c;}
+function act(fn){
+  try{const n=fn(G.clone(strip(S)));n.host=S.host;n.hist=[...((S&&S.hist)||[]).slice(-14),JSON.stringify(strip(S))];return save(n);}
+  catch(e){toast(e.message);}
+}
+
+function notes(s){
+  const out=[];
+  if(s.phase!=='pick') return out;
+  const h=G.hidden(s), a=G.allowed(s), st=G.cellOf(s,s.starter);
+  const last = h.length===1 || (a.length===1 && a[0]===st && h.length===1);
+  if(s.picker===s.starter && h.length===2){
+    const other=s.cells[a[0]];
+    out.push(`最後兩位：${s.starter} 和 ${other} 互相交換禮物。先由 ${s.starter} 戳 ${other} 的格子（第 ${a[0]+1} 格），${other} 送禮給 ${s.starter}；接著 ${other} 戳最後一格，${s.starter} 送禮給 ${other}，遊戲結束。`);
+  } else if(s.picker!==s.starter && a.length===1 && a[0]===st){
+    out.push(`只剩最後一格（第 ${st+1} 格），就是這一輪起點 ${s.starter}。${s.picker} 戳下去之後，${s.starter} 送禮給 ${s.picker}，${last?'全部交換完成！':'這一輪結束。'}`);
+  } else if(s.picker!==s.starter && h.length===2 && h.includes(st)){
+    out.push(`只剩 2 格：一格是這一輪起點 ${s.starter}，另一格是第 ${a[0]+1} 格。如果先戳到起點，最後一位會落單、沒人能跟他交換，所以這次只能戳第 ${a[0]+1} 格。`);
+  }
+  return out;
+}
+
+function renderStatus(){
+  const el=$('statusIn');
+  if(!loaded){el.innerHTML='<div class="big">連線中…</div>';return;}
+  if(!S){el.innerHTML=`<div class="big">遊戲還沒開始</div><div class="sub">等主持人開場。${host?'請在頁面最下方的「開場設定」貼上名單。':''}</div>`;return;}
+  let h='';
+  const total=S.cells.length, doneN=S.log.length;
+  h+=`<div class="round">第 ${S.round} 輪・起點：${esc(S.starter)}・已完成 ${doneN} / ${total} 份禮物</div>`;
+  const L=S.last;
+  if(S.phase==='done'){
+    h+=`<div class="big">全部 ${total} 人都交換完了！</div>`;
+    if(L) h+=`<div class="sub">最後一份：<b class="gold">${esc(L.from)}</b> 送禮給 <b class="gold">${esc(L.to)}</b></div>`;
+    h+=`<div class="sub" style="margin-top:6px">耶誕快樂！完整名單在下面的送禮紀錄。</div>`;
+  } else if(S.phase==='roundOver'){
+    h+=`<div class="big">第 ${S.round} 輪結束！</div>`;
+    h+=`<div class="sub">第 ${L.cell} 格翻到本輪起點 <b class="gold">${esc(L.from)}</b>，請 ${esc(L.from)} 帶禮物送給 <b class="gold">${esc(L.to)}</b>。送完兩位一起下台。</div>`;
+    const left=G.hidden(S).length;
+    h+=`<div class="next">還剩 <b>${left}</b> 人。接下來由系統隨機抽一位上台，開始第 ${S.round+1} 輪。</div>`;
+    if(host) h+=`<div class="act"><button id="drawBtn">抽下一輪起點</button></div>`;
+    else h+=`<div class="sub" style="margin-top:8px">等主持人抽籤…</div>`;
+  } else {
+    if(L){
+      h+=`<div class="big">第 ${L.cell} 格：${esc(L.from)}</div>`;
+      h+=`<div class="sub"><b class="gold">${esc(L.from)}</b> 請帶禮物上台，送給 <b class="gold">${esc(L.to)}</b></div>`;
+      h+=`<div class="next">送完禮之後，${esc(L.to)} 下台，換 <b>${esc(S.picker)}</b> 戳下一格</div>`;
+    } else {
+      h+= S.round===1
+        ? `<div class="big">開場：${esc(S.picker)} 先戳一格</div><div class="sub">被戳到的人帶禮物上台送給 ${esc(S.picker)}，再換他戳下一格。</div>`
+        : `<div class="big">第 ${S.round} 輪起點：${esc(S.picker)}</div><div class="sub">${esc(S.picker)} 請上台戳一格。被戳到的人帶禮物送給 ${esc(S.picker)}，再換他接龍。之後翻到 ${esc(S.picker)} 的格子時，這一輪結束。</div>`;
+    }
+    for(const n of notes(S)) h+=`<div class="note">${esc(n)}</div>`;
+    if(me===S.picker && !host) h+=`<div class="note">輪到你了！直接在下面戳一格。</div>`;
+  }
+  el.innerHTML=h;
+  const b=$('drawBtn'); if(b) b.onclick=async()=>{b.disabled=true;await act(s=>G.draw(s));};
+}
+
+function canAct(){return S && S.phase==='pick' && (host || (me && me===S.picker));}
+
+function renderGrid(){
+  const g=$('grid');
+  if(!S){g.innerHTML='';$('gridTitle').textContent='格子';return;}
+  $('gridTitle').textContent=`格子（共 ${S.cells.length} 格）`;
+  const al=canAct()?G.allowed(S):null;
+  g.innerHTML=S.cells.map((nm,i)=>{
+    if(S.open[i]) return `<div class="cell open${i===justCell?' just':''}"><span>${i+1}</span><span class="nm">${esc(nm)}</span></div>`;
+    const cls = al ? (al.includes(i)?' on':' lock') : '';
+    return al ? `<button class="cell${cls}" data-i="${i}" aria-label="第 ${i+1} 格">${i+1}</button>` : `<div class="cell" aria-label="第 ${i+1} 格">${i+1}</div>`;
+  }).join('');
+}
+
+function renderSide(){
+  if(!S){$('chain').textContent='還沒開始';$('left').textContent='—';$('log').innerHTML='<li class="mute">還沒有人送禮</li>';return;}
+  const rl=S.log.filter(x=>x.r===S.round);
+  if(S.phase==='pick' && !rl.length){$('chain').innerHTML=`<span class="chip s">${esc(S.starter)}</span><span class="arrow">等第一格被戳</span>`;}
+  else $('chain').innerHTML=rl.map(x=>`<span class="chip${x.from===S.starter?' s':''}">${esc(x.from)} → ${esc(x.to)}</span>`).join('');
+  const left=G.hidden(S).map(i=>S.cells[i]).sort(zh);
+  $('leftTitle').textContent=`還沒送禮的人（${left.length}）`;
+  $('left').innerHTML=left.length?left.map(n=>`<span class="chip${n===S.starter?' s':''}">${esc(n)}</span>`).join(''):'全部都送完了';
+  $('log').innerHTML=S.log.length?S.log.slice().reverse().map(x=>`<li><span class="n">第 ${x.r} 輪・${x.cell} 格</span><span><b>${esc(x.from)}</b> → ${esc(x.to)}</span></li>`).join(''):'<li class="mute">還沒有人送禮</li>';
+}
+
+function renderFooter(){
+  const sel=$('me');
+  const names=S?S.cells.slice().sort(zh):[];
+  const want=['',...names].join('|');
+  if(sel.dataset.k!==want){
+    sel.innerHTML='<option value="">（只看戰況）</option>'+names.map(n=>`<option>${esc(n)}</option>`).join('');
+    sel.dataset.k=want;
+  }
+  sel.value=names.includes(me)?me:'';
+  $('host').hidden=!host;
+  $('hostBtn').hidden=!!S;
+  $('hostBtn').textContent=host?'關閉主持人模式':'我是主持人（開場設定）';
+  $('setup').hidden=!!S;
+  $('ctrl').hidden=!S;
+  $('undoBtn').disabled=!(S&&S.hist&&S.hist.length);
+}
+
+function render(){calcHost();renderStatus();renderGrid();renderSide();renderFooter();}
+
+function spin(pool,who){
+  const ov=$('spinOv'),el=$('spin');
+  if(!pool||!pool.length){return;}
+  ov.hidden=false;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let k=0,delay=60;
+  const step=()=>{
+    if(reduce||delay>320){el.textContent=who;$('spinCap').textContent='第 '+S.round+' 輪起點';setTimeout(()=>{ov.hidden=true;$('spinCap').textContent='隨機抽下一輪起點…';},2200);return;}
+    el.textContent=pool[k++%pool.length];delay*=1.12;setTimeout(step,delay);
+  };
+  step();
+}
+
+// events
+$('grid').addEventListener('click',async e=>{
+  const b=e.target.closest('button.cell'); if(!b||!canAct()) return;
+  const i=+b.dataset.i;
+  if(!G.allowed(S).includes(i)){
+    toast(G.cellOf(S,S.picker)===i?'這格是你自己，不能戳':'這次不能戳這格，請看上方黃色說明');return;
+  }
+  const ok=await ask(`由 ${S.picker} 戳第 ${i+1} 格？`);
+  if(!ok||!canAct()||!G.allowed(S).includes(i)) return;
+  act(s=>G.pick(s,i));
+});
+$('me').addEventListener('change',e=>{me=e.target.value;ls.set('pk_me',me);render();});
+$('hostBtn').addEventListener('click',()=>{hostWant=!hostWant;ls.set('pk_host',hostWant?'1':'0');render();});
+function parseNames(){return $('names').value.split(/\n/).map(x=>x.trim()).filter(Boolean);}
+function refreshBoss(){
+  const n=parseNames(),cur=$('boss').value;
+  $('boss').innerHTML='<option value="">（選一位）</option>'+n.map(x=>`<option>${esc(x)}</option>`).join('');
+  if(n.includes(cur)) $('boss').value=cur;
+  $('cnt').textContent=n.length?`共 ${n.length} 人`:'';
+}
+$('names').addEventListener('input',refreshBoss);
+$('startBtn').addEventListener('click',async()=>{
+  const n=parseNames(),boss=$('boss').value,err=$('setupErr');
+  const dup=n.filter((x,i)=>n.indexOf(x)!==i);
+  if(n.length<2){err.textContent='至少要 2 位玩家';return;}
+  if(dup.length){err.textContent='名字重複：'+[...new Set(dup)].join('、')+'（請加上姓氏或代號區分）';return;}
+  if(!boss){err.textContent='請選開場主管';return;}
+  err.textContent='';
+  if(!(await ask(`用這 ${n.length} 位玩家開始，由 ${boss} 開場？`)))return;
+  if(!uid){err.textContent='還沒連上即時資料';return;}
+  const s=G.setup(n,boss);s.hist=[];s.host=uid;save(s);
+});
+$('undoBtn').addEventListener('click',async()=>{
+  if(!S||!S.hist||!S.hist.length)return;
+  if(!(await ask('復原上一步？')))return;
+  const h=S.hist,p=JSON.parse(h[h.length-1]);p.hist=h.slice(0,-1);p.host=S.host;save(p);
+});
+$('resetBtn').addEventListener('click',async()=>{
+  if(!(await ask('確定要清掉目前的遊戲、重新設定？所有人的畫面都會回到開場。')))return;
+  if(ref){try{await dbRemove(ref);}catch(e){toast('沒有權限重設');}}
+});
+
+render();
+
+function norm(n){
+  if(!n) return null;
+  const arr=x=>Array.isArray(x)?x:(x?Object.keys(x).sort((p,q)=>p-q).map(k=>x[k]):[]);
+  n.cells=arr(n.cells); n.open=arr(n.open); n.log=arr(n.log); n.hist=arr(n.hist); n.drawPool=arr(n.drawPool);
+  n.open=n.cells.map((_,i)=>!!n.open[i]); n.last=n.last||null; n.drawAt=n.drawAt||0;
+  return n;
+}
+(()=>{
+  const cfg=window.FIREBASE_CONFIG||{};
+  if(!cfg.apiKey||!cfg.databaseURL){$('conn').textContent='・尚未設定';$('statusIn').innerHTML='<div class="big">還沒接上資料庫</div><div class="sub">請在 index.html 開頭的 FIREBASE_CONFIG 貼上 Firebase 設定。</div>';return;}
+  const timer=setTimeout(()=>{if(!loaded){$('conn').textContent='・連不上即時資料';$('statusIn').innerHTML='<div class="big">連不上即時戰況</div><div class="sub">請確認網路，再重新整理這一頁。</div>';}},10000);
+  const app=initializeApp(cfg), db=getDatabase(app), auth=getAuth(app);
+  ref=dbRef(db,'game/state');
+  onAuthStateChanged(auth,u=>{uid=u?u.uid:null;render();});
+  signInAnonymously(auth).catch(()=>toast('匿名登入失敗：請確認 Firebase 已開啟「匿名」登入'));
+  onValue(ref,snap=>{
+    clearTimeout(timer);
+    loaded=true;$('conn').textContent='・即時同步中';
+    const n=norm(snap.val());
+    justCell=-1;
+    if(n&&prevOpen&&n.cells.length===prevOpen.length){n.open.forEach((o,i)=>{if(o&&!prevOpen[i])justCell=i;});}
+    prevOpen=n?n.open.slice():null;
+    S=n;
+    render();
+    if(S&&S.drawAt&&S.drawAt!==seenDraw){
+      const fresh=!firstSnap||Math.abs(Date.now()-S.drawAt)<20000;
+      seenDraw=S.drawAt;
+      if(fresh&&S.phase==='pick') spin(S.drawPool,S.starter);
+    }
+    firstSnap=false;
+  },e=>{$('conn').textContent='・同步中斷，請重新整理';});
+})();
+}
+</script>
+</body>
+</html>
