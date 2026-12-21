@@ -6,150 +6,196 @@
 <title>戳戳樂交換禮物</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Mountains+of+Christmas:wght@700&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140b0d);--ink:light-dark(#22191a,#f6ecec);--mute:light-dark(#6b5a5c,#bba9ab);--red:#b5162f;--deep:light-dark(#8e0f23,#4f0914);--gold:#f2c230;--card:light-dark(#f8f2f2,#21141a);--line:light-dark(#e7dadb,#3b282d);--green:light-dark(#17603f,#62c794)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0c3326;--bg2:#124532;--ink:#fbf3e4;--mute:#b9d2c4;--red:#c8102e;--red2:#9b0b22;--gold:#f4c95d;--gold2:#c9962b;--green:#1f7a4d;--cream:#fdf6e8;--pine:#0a2a1f;--card:rgba(255,255,255,.06);--line:rgba(244,201,93,.28)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b5a41 0,transparent 70%),var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 button,select,textarea{font:inherit}
-button{min-height:44px;border-radius:10px;border:0;padding:0 18px;font-weight:700;cursor:pointer;background:var(--red);color:#fff}
+button{min-height:44px;border-radius:999px;border:0;padding:0 20px;font-weight:700;cursor:pointer;background:var(--gold);color:var(--pine)}
 button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
-h2{font-size:18px;margin:0 0 10px}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
+h2{font:700 22px/1.2 "LXGW WenKai TC","Noto Sans TC",serif;color:var(--gold);margin:0 0 12px}
 .mute{color:var(--mute)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cane{height:10px;background:repeating-linear-gradient(-45deg,var(--cream) 0 10px,var(--red) 10px 20px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#snow{display:none}}
 </style>
 </head>
 <body>
 
 <style>
-header{background:var(--deep);color:#fff;padding:22px 0 18px}
-header h1{font-size:clamp(30px,7vw,46px);line-height:1.05;margin:0;font-weight:900;letter-spacing:.02em}
-header p{margin:6px 0 0;color:#f5d6db;font-size:15px}
-#conn{font-size:13px;color:#f5d6db}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),105vh,0)}}
 </style>
-<header><div class="wrap">
-<h1>戳戳樂交換禮物</h1>
-<p>2026 耶誕聚餐・即時戰況 <span id="conn">・連線中…</span></p>
+<div id="snow" aria-hidden="true"></div>
+
+<style>
+header{position:relative;padding:34px 0 26px;text-align:center}
+.lights{position:absolute;left:0;right:0;top:0;height:30px;display:flex;justify-content:space-around;border-top:2px solid #0a1f17;overflow:hidden}
+.lights b{width:12px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:6px;animation:tw 1.8s ease-in-out infinite}
+.lights b:nth-child(4n+1){background:#ff4d5e;box-shadow:0 2px 12px #ff4d5e}
+.lights b:nth-child(4n+2){background:var(--gold);box-shadow:0 2px 12px var(--gold);animation-delay:.45s}
+.lights b:nth-child(4n+3){background:#5fe39a;box-shadow:0 2px 12px #5fe39a;animation-delay:.9s}
+.lights b:nth-child(4n){background:#9fd8ff;box-shadow:0 2px 12px #9fd8ff;animation-delay:1.35s}
+@keyframes tw{50%{opacity:.35;box-shadow:none}}
+header h1{font:700 clamp(38px,9vw,60px)/1.05 "LXGW WenKai TC","Noto Sans TC",serif;margin:14px 0 0;color:var(--gold);text-shadow:0 3px 0 var(--gold2),0 8px 24px rgba(0,0,0,.4)}
+header h1 .t2{color:var(--cream)}
+header h1.en{font-family:"Mountains of Christmas","LXGW WenKai TC",serif;font-size:clamp(36px,9vw,58px)}
+header h1.en .t2{display:block}
+#bar{margin:16px auto 0;display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 6px}
+#bar label{font-weight:700;color:var(--gold)}
+#bar select{min-height:40px;border-radius:999px;max-width:58vw}
+.seg{display:inline-flex;background:var(--pine);border-radius:999px;padding:3px}
+.seg button{min-height:38px;padding:0 14px;background:transparent;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--pine)}
+header p{margin:10px 0 0;color:var(--mute);font-size:15px}
+.tree{display:block;margin:0 auto 4px;width:56px;height:auto}
+</style>
+<header>
+<div class="lights" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<div class="wrap">
+<svg class="tree" viewBox="0 0 60 70" aria-hidden="true"><polygon points="30,2 33,9 41,9 35,14 37,22 30,17 23,22 25,14 19,9 27,9" fill="#f4c95d"/><polygon points="30,14 46,36 38,36 52,54 8,54 22,36 14,36" fill="#1f7a4d"/><rect x="26" y="54" width="8" height="10" fill="#7a4a2a"/><circle cx="24" cy="40" r="2.6" fill="#ff4d5e"/><circle cx="36" cy="46" r="2.6" fill="#f4c95d"/><circle cx="30" cy="30" r="2.4" fill="#9fd8ff"/><circle cx="20" cy="50" r="2.4" fill="#f4c95d"/><circle cx="42" cy="51" r="2.4" fill="#ff4d5e"/></svg>
+<h1 id="title"><span class="t1">戳戳樂</span><span class="t2">交換禮物</span></h1>
+<p><span data-t="sub">2026 耶誕聚餐・即時戰況</span> <span id="conn"></span></p>
+<div id="bar">
+  <div class="seg" role="group" aria-label="Language"><button id="lzh" type="button">中文</button><button id="len" type="button">EN</button></div>
+  <label for="me" data-t="meLabel">我是</label><select id="me"><option value="" data-t="meNone">（只看戰況）</option></select>
+</div>
 </div></header>
 
 <style>
-#status{background:var(--red);color:#fff;padding:18px 0 20px}
-#status .round{font-size:14px;color:#fde3e7}
-#status .big{font-size:clamp(24px,6vw,36px);font-weight:900;line-height:1.15;margin:4px 0}
-#status .sub{font-size:17px}
-#status .next{margin-top:12px;padding:12px 14px;background:rgba(0,0,0,.22);border-radius:12px;font-size:17px}
+#status{background:linear-gradient(180deg,var(--red),var(--red2));color:#fff;padding:22px 0 24px;position:relative;z-index:1}
+#status .wrap{text-align:center}
+#status .round{display:inline-block;font-size:14px;color:var(--pine);background:var(--gold);border-radius:999px;padding:2px 14px;font-weight:700}
+#status .big{font:700 clamp(28px,7vw,42px)/1.15 "LXGW WenKai TC","Noto Sans TC",serif;margin:10px 0 6px}
+#status .sub{font-size:18px}
+#status .next{margin:14px auto 0;max-width:640px;padding:12px 16px;background:rgba(0,0,0,.22);border-radius:14px;font-size:17px}
 #status .next b{color:var(--gold)}
-#status .note{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--gold);color:#3a2600;font-weight:700;font-size:16px}
-#status .act{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px}
-#status .act button{background:var(--gold);color:#3a2600;font-size:18px;min-height:52px}
+#status .note{margin:12px auto 0;max-width:640px;padding:12px 16px;border-radius:14px;background:var(--cream);color:var(--pine);font-weight:700;font-size:16px;text-align:start;border-inline-start:6px solid var(--gold)}
+#status .act{margin-top:14px;display:flex;justify-content:center;gap:10px}
+#status .act button{font-size:19px;min-height:54px;padding:0 28px;box-shadow:0 4px 0 var(--gold2)}
 .gold{color:var(--gold)}
+#status .pre{font-size:16px;color:#fde3e7;margin-top:8px}
+#status ol.steps{list-style:none;padding:0;margin:14px auto 0;max-width:560px;display:grid;gap:8px;counter-reset:st}
+#status ol.steps li{counter-increment:st;background:var(--cream);color:var(--pine);border-radius:14px;padding:12px 16px;font-size:19px;font-weight:700;display:flex;gap:12px;align-items:center;text-align:start}
+#status ol.steps li::before{content:counter(st);flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+#status ol.steps b{color:var(--red)}
+#status .swap{font:700 clamp(30px,8vw,46px)/1.2 "LXGW WenKai TC","Noto Sans TC",serif;color:var(--gold);margin:8px 0}
+#status .lobby{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+#status .lobby .chip{background:rgba(255,255,255,.92)}
 </style>
+<div class="cane"></div>
 <section id="status"><div class="wrap" id="statusIn"><div class="big">載入中…</div></div></section>
+<div class="cane"></div>
 
 <style>
-#board{padding:18px 0 8px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
-.cell{position:relative;aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;padding:4px;min-height:0;font-size:22px;background:radial-gradient(circle at 50% 42%,#d42a44 0 38%,#a8122a 39% 100%);color:var(--gold);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14)}
-.cell.on{box-shadow:0 0 0 3px var(--gold);animation:glow 1.6s ease-in-out infinite}
-.cell.lock{opacity:.35}
-.cell.open{background:var(--card);color:var(--mute);box-shadow:inset 0 0 0 2px var(--line);font-size:13px}
-.cell.open .nm{color:var(--ink);font-size:13px;font-weight:700;line-height:1.2;text-align:center;overflow-wrap:anywhere}
-.cell.just{box-shadow:0 0 0 3px var(--green);animation:pop .5s ease-out}
-@keyframes glow{50%{box-shadow:0 0 0 3px var(--gold),0 0 14px 2px rgba(242,194,48,.7)}}
-@keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.08)}}
-#legend{font-size:13px;margin-top:10px}
+#board{padding:26px 0 10px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:12px}
+.cell{position:relative;aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0;min-height:0;background:var(--red);color:var(--pine);box-shadow:0 5px 0 rgba(0,0,0,.28);overflow:visible;border:0;font:inherit}
+#grid>.cell:nth-child(3n+2){background:var(--green)}
+#grid>.cell:nth-child(3n){background:#2c5f8a}
+.cell::before{content:"";position:absolute;left:44%;width:12%;top:0;bottom:0;background:var(--gold)}
+.cell::after{content:"";position:absolute;top:44%;height:12%;left:0;right:0;background:var(--gold)}
+.cell .bow{position:absolute;top:-9px;left:50%;width:26px;height:14px;transform:translateX(-50%);z-index:2}
+.cell .bow::before,.cell .bow::after{content:"";position:absolute;top:0;width:13px;height:12px;border:3px solid var(--gold);border-radius:50% 50% 50% 0;background:transparent}
+.cell .bow::before{left:0;transform:rotate(-20deg)}.cell .bow::after{right:0;transform:scaleX(-1) rotate(-20deg)}
+.cell .tag{position:relative;z-index:1;background:var(--cream);color:var(--pine);font-weight:900;font-size:18px;min-width:34px;height:34px;padding:0 4px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--gold)}
+.cell.on{animation:wig 1.4s ease-in-out infinite;box-shadow:0 0 0 3px var(--gold),0 0 18px 4px rgba(244,201,93,.55)}
+.cell.lock{filter:grayscale(.7) brightness(.6)}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+#grid>.cell.open{background:var(--cream);box-shadow:inset 0 0 0 2px var(--gold2);flex-direction:column;gap:2px;padding:4px}
+.cell.open::before,.cell.open::after{display:none}
+.cell.open .num{font-size:12px;color:var(--green);font-weight:700}
+.cell.open .nm{color:var(--pine);font-size:14px;font-weight:700;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.cell.just{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.6) rotate(-8deg)}70%{transform:scale(1.1)}}
+#legend{font-size:13px;margin-top:14px;text-align:center}
 </style>
 <section id="board"><div class="wrap">
-<h2 id="gridTitle">格子</h2>
+<h2 id="gridTitle"></h2>
 <div id="grid"></div>
-<div id="legend" class="mute">紅色格子還沒被戳；白色格子已經翻開，上面寫著是誰。</div>
+<div id="legend" class="mute" data-t="legend"></div>
 </div></section>
 
 <style>
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;padding:16px 0}
-.box{background:var(--card);border-radius:14px;padding:14px 16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;padding:18px 16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.chip{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);font-size:15px}
-.chip.s{border-color:var(--red);color:var(--red);font-weight:700}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--cream);color:var(--pine);font-size:15px}
+.chip.s{background:var(--red);color:#fff;font-weight:700}
 .arrow{color:var(--mute);font-size:13px}
 #left .chip{margin:0 6px 6px 0}
 </style>
 <section><div class="wrap two">
-<div class="box"><h2>這一輪的接龍</h2><div id="chain" class="chain mute">還沒開始</div><p class="mute" style="font-size:13px;margin:8px 0 0">箭頭是禮物的方向：「A → B」代表 A 送禮給 B。</p></div>
-<div class="box"><h2 id="leftTitle">還沒輪到的人</h2><div id="left" class="mute">—</div></div>
+<div class="box"><h2 data-t="chainTitle"></h2><div id="chain" class="chain mute"></div><p class="mute" style="font-size:13px;margin:10px 0 0" data-t="chainNote"></p></div>
+<div class="box"><h2 id="leftTitle"></h2><div id="left" class="mute">—</div></div>
 </div></section>
 
 <style>
 #rules{padding:4px 0 8px}
-details{background:var(--card);border-radius:14px;padding:4px 16px}
-summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-#rules ol{padding-left:22px;margin:4px 0 14px}
-#rules li{margin:6px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 18px}
+summary{cursor:pointer;font:700 19px "LXGW WenKai TC","Noto Sans TC",serif;color:var(--gold);min-height:48px;display:flex;align-items:center}
+#rules ol{padding-left:22px;margin:4px 0 16px}
+#rules li{margin:8px 0}
+#rules b{color:var(--gold)}
 </style>
-<section id="rules"><div class="wrap"><details id="ruleBox"><summary>玩法說明（點開）</summary>
-<ol>
-<li>每一格底下藏著一位玩家的名字，格子上的號碼方便大家確認戳哪一格。</li>
-<li>主管先上台戳一格。翻出來的人要<b>帶自己的禮物上台，送給戳格子的人</b>。</li>
-<li>送完之後，戳格子的人下台，換剛剛送禮的人戳下一格，就這樣一直接龍下去。</li>
-<li>如果戳到的是<b>這一輪起點</b>（第一輪是主管）的格子，起點的人送禮給戳格子的人，這一輪就結束。兩個人一起下台。</li>
-<li>主持人用系統隨機抽一位還沒輪到的人，上台當下一輪的起點，再開始新的接龍。</li>
-<li>每個人都只會送一次、收一次。不會戳到自己（系統會鎖住）。</li>
-<li>如果只剩兩個人，他們就是互相交換禮物。系統會在畫面上寫清楚順序。</li>
-</ol></details></div></section>
+<section id="rules"><div class="wrap"><details id="ruleBox"><summary data-t="rulesTitle"></summary><ol id="rulesList"></ol></details></div></section>
 
 <style>
-#logSec{padding:14px 0 8px}
-#log{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-#log li{display:flex;gap:10px;align-items:baseline;padding:8px 12px;background:var(--card);border-radius:10px;font-size:15px}
+#logSec{padding:18px 0 8px}
+#log{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+#log li{display:flex;gap:12px;align-items:baseline;padding:10px 14px;background:var(--card);border-radius:12px;font-size:15px;border-inline-start:4px solid var(--gold)}
 #log .n{color:var(--mute);font-size:13px;flex:none;white-space:nowrap}
+#log b{color:var(--gold)}
 </style>
-<section id="logSec"><div class="wrap"><h2>送禮紀錄</h2><ol id="log"><li class="mute">還沒有人送禮</li></ol></div></section>
+<section id="logSec"><div class="wrap"><h2 data-t="logTitle"></h2><ol id="log"></ol></div></section>
 
 <style>
-footer{padding:20px 0 40px;border-top:1px solid var(--line);margin-top:20px}
+footer{padding:22px 0 48px;margin-top:24px;border-top:1px solid var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-select,textarea{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px;min-height:44px}
+select,textarea{background:var(--pine);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;min-height:44px}
 textarea{width:100%;min-height:180px}
 #host{margin-top:16px}
-#host .box{margin-top:10px}
+#host .box{margin-top:12px}
 label{font-weight:700}
 </style>
 <footer><div class="wrap">
-<div class="row"><label for="me">我是</label><select id="me"><option value="">（只看戰況）</option></select>
-<span class="mute" style="font-size:13px">輪到你時，可以直接在自己手機上戳格子</span></div>
-<div class="row" style="margin-top:14px"><button class="ghost" id="hostBtn">主持人模式</button></div>
+<div class="row"><button class="ghost" id="hostBtn"></button></div>
 <div id="host" hidden>
   <div class="box" id="setup">
-    <h2>開場設定</h2>
-    <p class="mute" style="margin-top:0">每行貼一位玩家的名字（主管也要列進去）。按「開始」後會隨機把名字藏進格子裡。</p>
-    <textarea id="names" placeholder="一行一個名字"></textarea>
-    <div class="row" style="margin-top:10px"><label for="boss">開場主管</label><select id="boss"></select><span id="cnt" class="mute"></span></div>
-    <div class="row" style="margin-top:12px"><button id="startBtn">開始遊戲</button><span id="setupErr" style="color:var(--red);font-weight:700"></span></div>
+    <h2 data-t="setupTitle"></h2>
+    <p class="mute" style="margin-top:0" data-t="setupDesc"></p>
+    <textarea id="names"></textarea>
+    <div class="row" style="margin-top:10px"><label for="boss" data-t="bossLabel"></label><select id="boss"></select><span id="cnt" class="mute"></span></div>
+    <div class="row" style="margin-top:12px"><button class="ghost" id="pubBtn" data-t="pubBtn"></button><button id="startBtn" data-t="startBtn"></button></div>
+    <p id="setupErr" style="color:#ff8a96;font-weight:700;margin:10px 0 0"></p>
   </div>
   <div class="box" id="ctrl" hidden>
-    <h2>主持人工具</h2>
-    <p class="mute" style="margin-top:0">玩家沒帶手機上台時，直接在你的手機上幫他戳格子就好。</p>
-    <div class="row"><button class="ghost" id="undoBtn">復原上一步</button><button class="ghost" id="resetBtn">重新設定遊戲</button></div>
+    <h2 data-t="ctrlTitle"></h2>
+    <p class="mute" style="margin-top:0" data-t="ctrlDesc"></p>
+    <div class="row"><button class="ghost" id="undoBtn" data-t="undoBtn"></button><button class="ghost" id="resetBtn" data-t="resetBtn"></button></div>
   </div>
 </div>
 </div></footer>
 
 <style>
-.ov{position:fixed;inset:0;background:rgba(20,5,8,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov{position:fixed;inset:0;background:rgba(5,20,14,.8);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
 .ov[hidden]{display:none}
-.dlg{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px;max-width:420px;width:100%}
-.dlg p{font-size:18px;margin:0 0 16px}
+#dlgOv{z-index:11}#spinOv{cursor:pointer}
+.dlg{background:var(--cream);color:var(--pine);border-radius:20px;padding:22px;max-width:420px;width:100%;border-top:8px solid var(--red)}
+.dlg p{font-size:19px;margin:0 0 18px;font-weight:700}
 .dlg .row{justify-content:flex-end}
-#spin{font-size:clamp(34px,10vw,60px);font-weight:900;color:var(--gold);text-align:center}
-#spinCap{color:#fff;text-align:center;font-size:18px;margin-bottom:8px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 16px;border-radius:12px;z-index:10;max-width:90vw}
+.dlg button{background:var(--red);color:#fff}
+.dlg button.ghost{background:transparent;color:var(--pine);border-color:#d8c9a8}
+#spin{font:700 clamp(40px,12vw,72px)/1.1 "LXGW WenKai TC","Noto Sans TC",serif;color:var(--gold);text-align:center;text-shadow:0 0 24px rgba(244,201,93,.6)}
+#spinCap{color:var(--cream);text-align:center;font-size:18px;margin-bottom:10px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--cream);color:var(--pine);font-weight:700;padding:12px 18px;border-radius:14px;z-index:10;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 </style>
-<div class="ov" id="dlgOv" hidden><div class="dlg" role="dialog" aria-modal="true"><p id="dlgMsg"></p><div class="row"><button class="ghost" id="dlgNo">取消</button><button id="dlgYes">確定</button></div></div></div>
-<div class="ov" id="spinOv" hidden><div><div id="spinCap">隨機抽下一輪起點…</div><div id="spin"></div></div></div>
+<div class="ov" id="dlgOv" hidden><div class="dlg" role="dialog" aria-modal="true"><p id="dlgMsg"></p><div class="row"><button class="ghost" id="dlgNo" data-t="no"></button><button id="dlgYes" data-t="yes"></button></div></div></div>
+<div class="ov" id="spinOv" hidden><div><div id="spinCap"></div><div id="spin"></div></div></div>
 <div id="toast" hidden></div>
 
 <script>
@@ -179,48 +225,170 @@ const G = {
     if(s.phase!=='pick') return [];
     const own=G.cellOf(s,s.picker), st=G.cellOf(s,s.starter);
     let a=G.hidden(s).filter(i=>i!==own);
-    // 不要讓最後一人落單：還剩起點＋另一格時，先戳另一格
+    // 不要讓最後一人落單：還剩起點＋另一盒時，先戳另一盒
     if(s.picker!==s.starter && a.length===2 && a.includes(st)) a=a.filter(i=>i!==st);
     return a;
   },
   setup(names,boss,rand=Math.random){
     const cells=names.slice();
     for(let i=cells.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]];}
-    return {v:1,cells,open:cells.map(()=>false),round:1,starter:boss,picker:boss,phase:'pick',log:[],last:null,drawAt:0,drawPool:[]};
+    const s={v:2,roster:names.slice(),boss,cells,open:cells.map(()=>false),round:1,starter:boss,picker:boss,phase:'pick',log:[],last:null,drawAt:0,drawPool:[],finale:null};
+    return G.auto(s);
   },
-  pick(s,i){
-    if(!G.allowed(s).includes(i)) throw new Error('這格不能選');
+  pickCore(s,i){
+    if(!G.allowed(s).includes(i)) throw new Error('locked');
     const giver=s.cells[i], receiver=s.picker;
     s.open[i]=true;
     const closed = giver===s.starter;
     s.log.push({r:s.round,from:giver,to:receiver,cell:i+1});
-    s.last={from:giver,to:receiver,cell:i+1,closed};
+    s.last={from:giver,to:receiver,cell:i+1,closed,r:s.round};
     if(closed) s.phase = G.hidden(s).length ? 'roundOver' : 'done';
     else s.picker=giver;
     return s;
   },
+  pick(s,i){ return G.auto(G.pickCore(s,i)); },
+  // 只剩一種走法時，系統直接把最後的交換做完
+  auto(s){
+    if(s.phase==='roundOver' && G.hidden(s).length===2){
+      const [i,j]=G.hidden(s), a=s.cells[i], b=s.cells[j];
+      const lead=s.last; s.round+=1;
+      s.open[i]=s.open[j]=true;
+      s.log.push({r:s.round,from:b,to:a,cell:j+1},{r:s.round,from:a,to:b,cell:i+1});
+      s.starter=a; s.picker=a; s.phase='done';
+      s.finale={type:'mutual',a,b,lead,items:[]};
+      return s;
+    }
+    if(s.phase==='pick' && G.allowed(s).length===1){
+      const lead=s.last, items=[];
+      while(s.phase==='pick' && G.allowed(s).length===1){ G.pickCore(s,G.allowed(s)[0]); items.push(s.last); }
+      const mutual = items.length===2 && items[0].from===items[1].to && items[0].to===items[1].from;
+      s.finale = mutual ? {type:'mutual',a:items[0].to,b:items[0].from,lead,items} : {type:'chain',lead,items};
+      if(s.phase==='roundOver') return G.auto(s);
+    }
+    return s;
+  },
   draw(s,rand=Math.random,now=Date.now()){
-    if(s.phase!=='roundOver') throw new Error('現在不能抽');
+    if(s.phase!=='roundOver') throw new Error('nodraw');
     const pool=G.hidden(s).map(i=>s.cells[i]);
     const who=pool[Math.floor(rand()*pool.length)];
     s.round+=1; s.starter=who; s.picker=who; s.phase='pick'; s.last=null; s.drawAt=now;
     s.drawPool=pool.slice().sort(()=>rand()-.5);
-    return s;
+    return G.auto(s);
   }
 };
 /*LOGIC-END*/
 
 const $=id=>document.getElementById(id);
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const zh=(a,b)=>a.localeCompare(b,'zh-Hant');
+const B=n=>`<b class="gold">${esc(n)}</b>`;   // 名字（已跳脫）
+
+const I18N={
+zh:{
+  t1:'戳戳樂',t2:'交換禮物',sub:'2026 耶誕聚餐・即時戰況',
+  connecting:'・連線中…',live:'・即時同步中',noConn:'・連不上即時資料',lost:'・同步中斷，請重新整理',unset:'・尚未設定',
+  meLabel:'我是',meNone:'（只看戰況）',
+  loading:'連線中…',noConfigBig:'還沒接上資料庫',noConfigSub:'請在 index.html 開頭的 FIREBASE_CONFIG 貼上 Firebase 設定。',
+  noConnBig:'連不上即時戰況',noConnSub:'請確認網路，再重新整理這一頁。',
+  idleBig:'遊戲還沒開始',idleSub:'等主持人開場。',
+  lobbyBig:'名單已公布，馬上開始！',lobbySub:'請在最上方「我是」選你的名字，輪到你時就能用自己的手機戳盒子。',lobbyN:n=>`共 ${n} 位玩家`,
+  roundLine:(r,s,k,n)=>`第 ${r} 輪・起點：${s}・已完成 ${k} / ${n} 份禮物`,
+  openBig:p=>`開場：${p} 先戳一盒`,openSub:p=>`被戳到的人帶禮物上台送給 ${p}，再換他戳下一盒。`,
+  newBig:(r,p)=>`第 ${r} 輪起點：${p}`,newSub:p=>`${p} 請上台戳一盒。被戳到的人帶禮物送給 ${p}，再換他接龍。翻到 ${p} 的盒子時，這一輪結束。`,
+  revBig:(c,g)=>`第 ${c} 盒：${g}`,revSub:(g,r)=>`${g} 請帶禮物上台，送給 ${r}`,revNext:(r,p)=>`送完禮之後，${r} 下台，換 <b>${p}</b> 戳下一盒`,
+  yourTurn:'輪到你了！直接在下面戳一盒。',
+  overBig:r=>`第 ${r} 輪結束！`,overSub:(c,g,r)=>`第 ${c} 盒翻到本輪起點 ${g}，請 ${g} 帶禮物送給 ${r}。送完兩位一起下台。`,
+  overNext:(m,r)=>`還剩 <b>${m}</b> 人。接下來由系統隨機抽一位上台，開始第 ${r} 輪。`,
+  drawBtn:'抽下一輪起點',waitDraw:'等主持人抽籤…',
+  leadClose:(r,g,to)=>`第 ${r} 輪結束：${g} 送禮給 ${to}，送完兩位下台。`,
+  leadRev:(c,g,to)=>`第 ${c} 盒：${g} 送禮給 ${to}。`,
+  mutualBig:'最後兩位',mutualSub:'只剩你們兩位了，請一起上台互相交換禮物！',
+  chainBig:'最後只剩一種走法',chainSub:'系統直接揭曉最後的交換，請依序上台：',
+  gives:(g,r)=>`${g} 送禮給 ${r}`,
+  allDone:n=>`全部 ${n} 人都交換完了，耶誕快樂！`,
+  gridTitle:n=>`禮物盒（共 ${n} 個）`,gridTitle0:'禮物盒',
+  legend:'綁著緞帶的盒子還沒被戳；拆開的卡片上寫著是誰。',
+  chainTitle:'這一輪的接龍',chainNote:'箭頭是禮物的方向：「A → B」代表 A 送禮給 B。紅色是本輪起點。',chainIdle:'還沒開始',waitFirst:'等第一盒被戳',
+  leftTitle:n=>`還沒送禮的人（${n}）`,leftDone:'全部都送完了',
+  rulesTitle:'玩法說明（點開）',
+  rules:['每個禮物盒底下藏著一位玩家的名字，盒子上的號碼方便大家確認戳哪一盒。',
+    '主管先上台戳一盒。翻出來的人要<b>帶自己的禮物上台，送給戳盒子的人</b>。',
+    '送完之後，戳盒子的人下台，換剛剛送禮的人戳下一盒，就這樣一直接龍下去。',
+    '如果戳到的是<b>這一輪起點</b>（第一輪是主管）的盒子，起點的人送禮給戳盒子的人，這一輪就結束，兩個人一起下台。',
+    '主持人用系統<b>隨機抽一位還沒輪到的人</b>，上台當下一輪的起點，再開始新的接龍。',
+    '每個人都只會送一次、收一次，也不會戳到自己（系統會鎖住）。',
+    '到最後只剩一種走法時，系統會直接揭曉最後的交換；如果只剩兩個人，就是兩人一起上台互換禮物。'],
+  logTitle:'送禮紀錄',logRow:(r,c)=>`第 ${r} 輪・${c} 盒`,logEmpty:'還沒有人送禮',logAuto:'系統揭曉',
+  hostOn:'我是主持人（開場設定）',hostOff:'關閉主持人模式',
+  setupTitle:'開場設定',setupDesc:'每行一位玩家（主管也要列）。外國同仁可以寫成「華珊 Linda」，大家都認得。先按「先公布名單」讓大家在手機上選自己是誰，人到齊再按「開始遊戲」，系統會隨機把名字藏進禮物盒。',
+  namesPh:'一行一個名字',bossLabel:'開場主管',bossPick:'（選一位）',cnt:n=>`共 ${n} 人`,
+  pubBtn:'先公布名單',startBtn:'開始遊戲',
+  errFew:'至少要 2 位玩家',errDup:d=>`名字重複：${d}（請加上姓氏或英文名區分）`,errBoss:'請選開場主管',errConn:'還沒連上即時資料',
+  ctrlTitle:'主持人工具',ctrlDesc:'玩家沒帶手機上台時，直接在你的手機上幫他戳就好。',undoBtn:'復原上一步',resetBtn:'重新設定遊戲',
+  yes:'確定',no:'取消',
+  askPick:(p,c)=>`由 ${p} 戳第 ${c} 盒？`,askPub:n=>`公布這 ${n} 位玩家的名單？大家就能先選自己是誰。`,askStart:(n,b)=>`用這 ${n} 位玩家開始，由 ${b} 開場？`,
+  askUndo:'復原上一步？',askReset:'確定要清掉目前的遊戲、重新設定？所有人的畫面都會回到開場。',
+  tOwn:'這盒是你自己，請換一盒',tLock:'這次不能戳這盒',tPerm:'沒有寫入權限：請主持人幫你按',tConn:'還沒連上即時資料',tAnon:'匿名登入失敗：請確認 Firebase 已開啟「匿名」登入',tReset:'沒有權限重設',
+  spinCap:'隨機抽下一輪起點…',spinDone:r=>`第 ${r} 輪起點`
+},
+en:{
+  t1:'Poke-a-Box',t2:'Gift Exchange',sub:'2026 Christmas party · live board',
+  connecting:' · connecting…',live:' · live',noConn:' · can’t connect',lost:' · sync lost, please refresh',unset:' · not set up',
+  meLabel:'I am',meNone:'(just watching)',
+  loading:'Connecting…',noConfigBig:'Database not connected',noConfigSub:'Paste the Firebase settings into FIREBASE_CONFIG at the top of index.html.',
+  noConnBig:'Can’t reach the live board',noConnSub:'Check your connection and refresh this page.',
+  idleBig:'The game hasn’t started yet',idleSub:'Waiting for the host.',
+  lobbyBig:'Player list is up — starting soon!',lobbySub:'Choose your name under “I am” at the top, so you can tap a box on your own phone when it’s your turn.',lobbyN:n=>`${n} players`,
+  roundLine:(r,s,k,n)=>`Round ${r} · Starter: ${s} · ${k} / ${n} gifts given`,
+  openBig:p=>`Opening: ${p} picks the first box`,openSub:p=>`Whoever is revealed brings a gift up for ${p}, then picks the next box.`,
+  newBig:(r,p)=>`Round ${r} starter: ${p}`,newSub:p=>`${p}, come up and pick a box. Whoever is revealed gives ${p} a gift and continues the chain. The round ends when ${p}’s box is picked.`,
+  revBig:(c,g)=>`Box ${c}: ${g}`,revSub:(g,r)=>`${g}, bring your gift up and give it to ${r}`,revNext:(r,p)=>`After the gift, ${r} steps down and <b>${p}</b> picks the next box`,
+  yourTurn:'It’s your turn! Tap a box below.',
+  overBig:r=>`Round ${r} is over!`,overSub:(c,g,r)=>`Box ${c} is this round’s starter, ${g}. ${g}, please give your gift to ${r}, then you both step down.`,
+  overNext:(m,r)=>`<b>${m}</b> players left. Next, a random player is drawn to start round ${r}.`,
+  drawBtn:'Draw next starter',waitDraw:'Waiting for the host to draw…',
+  leadClose:(r,g,to)=>`Round ${r} over: ${g} gives a gift to ${to}, then both step down.`,
+  leadRev:(c,g,to)=>`Box ${c}: ${g} gives a gift to ${to}.`,
+  mutualBig:'The final two',mutualSub:'You’re the last two — come up together and swap gifts!',
+  chainBig:'Only one move left',chainSub:'The system reveals the final exchanges. Come up in this order:',
+  gives:(g,r)=>`${g} gives a gift to ${r}`,
+  allDone:n=>`All ${n} players have exchanged gifts. Merry Christmas!`,
+  gridTitle:n=>`Gift boxes (${n})`,gridTitle0:'Gift boxes',
+  legend:'Ribboned boxes are still closed; opened cards show who was inside.',
+  chainTitle:'This round’s chain',chainNote:'Arrows show the gift: “A → B” means A gives a gift to B. Red is this round’s starter.',chainIdle:'Not started',waitFirst:'Waiting for the first box',
+  leftTitle:n=>`Haven’t given yet (${n})`,leftDone:'Everyone has given',
+  rulesTitle:'How to play (tap to open)',
+  rules:['Each gift box hides one player’s name. Box numbers make it easy to confirm the choice out loud.',
+    'The boss goes first and picks a box. The person revealed <b>brings their gift up and gives it to the person who picked</b>.',
+    'The picker steps down, and the person who just gave a gift picks the next box. The chain keeps going.',
+    'If someone picks <b>this round’s starter</b> (the boss in round 1), the starter gives their gift to the picker and the round ends. Both step down.',
+    'The host <b>draws a random player who hasn’t played yet</b> to start the next round.',
+    'Everyone gives once and receives once, and you can never pick yourself (the system locks it).',
+    'When only one move is left, the system reveals the final exchanges right away. If two players remain, they come up together and swap gifts.'],
+  logTitle:'Gift log',logRow:(r,c)=>`Round ${r} · Box ${c}`,logEmpty:'No gifts given yet',logAuto:'auto',
+  hostOn:'I’m the host (setup)',hostOff:'Close host mode',
+  setupTitle:'Game setup',setupDesc:'One player per line (include the boss). For colleagues from abroad, write both names, e.g. “華珊 Linda”. Tap “Publish list” first so everyone can choose who they are, then “Start game” once everyone is ready — names are hidden in the boxes at random.',
+  namesPh:'One name per line',bossLabel:'Boss (goes first)',bossPick:'(choose)',cnt:n=>`${n} players`,
+  pubBtn:'Publish list',startBtn:'Start game',
+  errFew:'Need at least 2 players',errDup:d=>`Duplicate names: ${d} (add a surname or English name)`,errBoss:'Choose the boss who goes first',errConn:'Not connected yet',
+  ctrlTitle:'Host tools',ctrlDesc:'If a player comes up without a phone, just tap the box for them on your phone.',undoBtn:'Undo last step',resetBtn:'Reset game',
+  yes:'OK',no:'Cancel',
+  askPick:(p,c)=>`${p} picks box ${c}?`,askPub:n=>`Publish this list of ${n} players so everyone can choose who they are?`,askStart:(n,b)=>`Start with ${n} players, ${b} goes first?`,
+  askUndo:'Undo the last step?',askReset:'Clear this game and start over? Everyone’s screen goes back to the start.',
+  tOwn:'That’s your own box — please pick another',tLock:'That box can’t be picked right now',tPerm:'No permission — ask the host to tap for you',tConn:'Not connected yet',tAnon:'Anonymous sign-in failed: enable “Anonymous” in Firebase',tReset:'No permission to reset',
+  spinCap:'Drawing the next starter…',spinDone:r=>`Round ${r} starter`
+}};
+
+let lang = ls.get('pk_lang') || ((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en');
+const t=(k,...a)=>{const v=I18N[lang][k]??I18N.zh[k];return typeof v==='function'?v(...a):v;};
+const zh=(a,b)=>a.localeCompare(b,lang==='zh'?'zh-Hant':'en');
 
 let S=null, loaded=false, ref=null, uid=null, hostWant=ls.get('pk_host')==='1', host=false, me=ls.get('pk_me')||'';
+let seenDraw=null, firstSnap=true, prevOpen=null, justCells=new Set(), connState='connecting', errState='';
 function calcHost(){host = S ? (!!uid && S.host===uid) : hostWant;}
-let seenDraw=null, firstSnap=true, prevOpen=null, justCell=-1;
+const players=()=>S?(S.roster||S.cells||[]):[];
 
-function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500);}
-
+function toast(x){const e=$('toast');e.textContent=x;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500);}
 function ask(msg){return new Promise(res=>{$('dlgMsg').textContent=msg;$('dlgOv').hidden=false;$('dlgYes').focus();
   const done=v=>{$('dlgOv').hidden=true;$('dlgYes').onclick=$('dlgNo').onclick=null;res(v)};
   $('dlgYes').onclick=()=>done(true);$('dlgNo').onclick=()=>done(false);});}
@@ -228,64 +396,70 @@ function ask(msg){return new Promise(res=>{$('dlgMsg').textContent=msg;$('dlgOv'
 let saving=Promise.resolve();
 function save(n){
   saving=saving.then(async()=>{
-    if(!ref){toast('還沒連上即時資料');return;}
-    try{await dbSet(ref,n);}catch(e){toast('沒有寫入權限：請主持人幫你按');}
+    if(!ref){toast(t('tConn'));return;}
+    try{await dbSet(ref,n);}catch(e){toast(t('tPerm'));}
   });
   return saving;
 }
 function strip(s){const c=G.clone(s);delete c.hist;return c;}
 function act(fn){
-  try{const n=fn(G.clone(strip(S)));n.host=S.host;n.hist=[...((S&&S.hist)||[]).slice(-14),JSON.stringify(strip(S))];return save(n);}
-  catch(e){toast(e.message);}
+  try{const base=strip(S);const n=fn(G.clone(base));n.host=S.host;n.hist=[...((S&&S.hist)||[]).slice(-14),JSON.stringify(base)];return save(n);}
+  catch(e){toast(t('tLock'));}
 }
 
-function notes(s){
-  const out=[];
-  if(s.phase!=='pick') return out;
-  const h=G.hidden(s), a=G.allowed(s), st=G.cellOf(s,s.starter);
-  const last = h.length===1 || (a.length===1 && a[0]===st && h.length===1);
-  if(s.picker===s.starter && h.length===2){
-    const other=s.cells[a[0]];
-    out.push(`最後兩位：${s.starter} 和 ${other} 互相交換禮物。先由 ${s.starter} 戳 ${other} 的格子（第 ${a[0]+1} 格），${other} 送禮給 ${s.starter}；接著 ${other} 戳最後一格，${s.starter} 送禮給 ${other}，遊戲結束。`);
-  } else if(s.picker!==s.starter && a.length===1 && a[0]===st){
-    out.push(`只剩最後一格（第 ${st+1} 格），就是這一輪起點 ${s.starter}。${s.picker} 戳下去之後，${s.starter} 送禮給 ${s.picker}，${last?'全部交換完成！':'這一輪結束。'}`);
-  } else if(s.picker!==s.starter && h.length===2 && h.includes(st)){
-    out.push(`只剩 2 格：一格是這一輪起點 ${s.starter}，另一格是第 ${a[0]+1} 格。如果先戳到起點，最後一位會落單、沒人能跟他交換，所以這次只能戳第 ${a[0]+1} 格。`);
-  }
-  return out;
+function staticText(){
+  document.documentElement.lang = lang==='zh'?'zh-Hant':'en';
+  document.title = lang==='zh'?'戳戳樂交換禮物':'Poke-a-Box Gift Exchange';
+  const h=$('title'); h.classList.toggle('en',lang==='en'); h.querySelector('.t1').textContent=t('t1'); h.querySelector('.t2').textContent=t('t2');
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t);});
+  $('names').placeholder=t('namesPh');
+  $('rulesList').innerHTML=t('rules').map(x=>`<li>${x}</li>`).join('');
+  $('lzh').setAttribute('aria-pressed',lang==='zh');$('len').setAttribute('aria-pressed',lang==='en');
+  $('spinCap').textContent=t('spinCap');
+  $('conn').textContent=t(connState);
+  refreshBoss();
 }
 
 function renderStatus(){
   const el=$('statusIn');
-  if(!loaded){el.innerHTML='<div class="big">連線中…</div>';return;}
-  if(!S){el.innerHTML=`<div class="big">遊戲還沒開始</div><div class="sub">等主持人開場。${host?'請在頁面最下方的「開場設定」貼上名單。':''}</div>`;return;}
+  if(errState){el.innerHTML=`<div class="big">${t(errState+'Big')}</div><div class="sub">${t(errState+'Sub')}</div>`;return;}
+  if(!loaded){el.innerHTML=`<div class="big">${t('loading')}</div>`;return;}
+  if(!S){el.innerHTML=`<div class="big">${t('idleBig')}</div><div class="sub">${t('idleSub')}</div>`;return;}
+  if(S.phase==='lobby'){
+    const ps=players().slice().sort(zh);
+    el.innerHTML=`<div class="round">${t('lobbyN',ps.length)}</div><div class="big">${t('lobbyBig')}</div><div class="sub">${t('lobbySub')}</div><div class="lobby">${ps.map(n=>`<span class="chip">${esc(n)}</span>`).join('')}</div>`;
+    return;
+  }
   let h='';
-  const total=S.cells.length, doneN=S.log.length;
-  h+=`<div class="round">第 ${S.round} 輪・起點：${esc(S.starter)}・已完成 ${doneN} / ${total} 份禮物</div>`;
-  const L=S.last;
+  const total=S.cells.length, doneN=S.log.length, L=S.last, F=S.finale;
+  h+=`<div class="round">${t('roundLine',S.round,esc(S.starter),doneN,total)}</div>`;
   if(S.phase==='done'){
-    h+=`<div class="big">全部 ${total} 人都交換完了！</div>`;
-    if(L) h+=`<div class="sub">最後一份：<b class="gold">${esc(L.from)}</b> 送禮給 <b class="gold">${esc(L.to)}</b></div>`;
-    h+=`<div class="sub" style="margin-top:6px">耶誕快樂！完整名單在下面的送禮紀錄。</div>`;
+    if(F){
+      const ld=F.lead;
+      if(ld) h+=`<div class="pre">${ld.closed?t('leadClose',ld.r,B(ld.from),B(ld.to)):t('leadRev',ld.cell,B(ld.from),B(ld.to))}</div>`;
+      if(F.type==='mutual'){
+        h+=`<div class="big">${t('mutualBig')}</div><div class="swap">${esc(F.a)} ⇄ ${esc(F.b)}</div><div class="sub">${t('mutualSub')}</div>`;
+      } else {
+        h+=`<div class="big">${t('chainBig')}</div><div class="sub">${t('chainSub')}</div><ol class="steps">${F.items.map(x=>`<li><span>${t('gives',`<b>${esc(x.from)}</b>`,`<b>${esc(x.to)}</b>`)}</span></li>`).join('')}</ol>`;
+      }
+      h+=`<div class="next">${t('allDone',total)}</div>`;
+    } else {
+      h+=`<div class="big">${t('allDone',total)}</div>`;
+    }
   } else if(S.phase==='roundOver'){
-    h+=`<div class="big">第 ${S.round} 輪結束！</div>`;
-    h+=`<div class="sub">第 ${L.cell} 格翻到本輪起點 <b class="gold">${esc(L.from)}</b>，請 ${esc(L.from)} 帶禮物送給 <b class="gold">${esc(L.to)}</b>。送完兩位一起下台。</div>`;
-    const left=G.hidden(S).length;
-    h+=`<div class="next">還剩 <b>${left}</b> 人。接下來由系統隨機抽一位上台，開始第 ${S.round+1} 輪。</div>`;
-    if(host) h+=`<div class="act"><button id="drawBtn">抽下一輪起點</button></div>`;
-    else h+=`<div class="sub" style="margin-top:8px">等主持人抽籤…</div>`;
+    h+=`<div class="big">${t('overBig',S.round)}</div>`;
+    h+=`<div class="sub">${t('overSub',L.cell,B(L.from),B(L.to))}</div>`;
+    h+=`<div class="next">${t('overNext',G.hidden(S).length,S.round+1)}</div>`;
+    h+= host ? `<div class="act"><button id="drawBtn">${t('drawBtn')}</button></div>` : `<div class="sub" style="margin-top:10px">${t('waitDraw')}</div>`;
   } else {
     if(L){
-      h+=`<div class="big">第 ${L.cell} 格：${esc(L.from)}</div>`;
-      h+=`<div class="sub"><b class="gold">${esc(L.from)}</b> 請帶禮物上台，送給 <b class="gold">${esc(L.to)}</b></div>`;
-      h+=`<div class="next">送完禮之後，${esc(L.to)} 下台，換 <b>${esc(S.picker)}</b> 戳下一格</div>`;
+      h+=`<div class="big">${t('revBig',L.cell,esc(L.from))}</div><div class="sub">${t('revSub',B(L.from),B(L.to))}</div><div class="next">${t('revNext',esc(L.to),esc(S.picker))}</div>`;
+    } else if(S.round===1){
+      h+=`<div class="big">${t('openBig',esc(S.picker))}</div><div class="sub">${t('openSub',esc(S.picker))}</div>`;
     } else {
-      h+= S.round===1
-        ? `<div class="big">開場：${esc(S.picker)} 先戳一格</div><div class="sub">被戳到的人帶禮物上台送給 ${esc(S.picker)}，再換他戳下一格。</div>`
-        : `<div class="big">第 ${S.round} 輪起點：${esc(S.picker)}</div><div class="sub">${esc(S.picker)} 請上台戳一格。被戳到的人帶禮物送給 ${esc(S.picker)}，再換他接龍。之後翻到 ${esc(S.picker)} 的格子時，這一輪結束。</div>`;
+      h+=`<div class="big">${t('newBig',S.round,esc(S.picker))}</div><div class="sub">${t('newSub',esc(S.picker))}</div>`;
     }
-    for(const n of notes(S)) h+=`<div class="note">${esc(n)}</div>`;
-    if(me===S.picker && !host) h+=`<div class="note">輪到你了！直接在下面戳一格。</div>`;
+    if(me===S.picker && !host) h+=`<div class="note">${t('yourTurn')}</div>`;
   }
   el.innerHTML=h;
   const b=$('drawBtn'); if(b) b.onclick=async()=>{b.disabled=true;await act(s=>G.draw(s));};
@@ -295,54 +469,63 @@ function canAct(){return S && S.phase==='pick' && (host || (me && me===S.picker)
 
 function renderGrid(){
   const g=$('grid');
-  if(!S){g.innerHTML='';$('gridTitle').textContent='格子';return;}
-  $('gridTitle').textContent=`格子（共 ${S.cells.length} 格）`;
+  if(!S||!S.cells){g.innerHTML='';$('gridTitle').textContent=t('gridTitle0');return;}
+  $('gridTitle').textContent=t('gridTitle',S.cells.length);
   const al=canAct()?G.allowed(S):null;
   g.innerHTML=S.cells.map((nm,i)=>{
-    if(S.open[i]) return `<div class="cell open${i===justCell?' just':''}"><span>${i+1}</span><span class="nm">${esc(nm)}</span></div>`;
-    const cls = al ? (al.includes(i)?' on':' lock') : '';
-    return al ? `<button class="cell${cls}" data-i="${i}" aria-label="第 ${i+1} 格">${i+1}</button>` : `<div class="cell" aria-label="第 ${i+1} 格">${i+1}</div>`;
+    if(S.open[i]) return `<div class="cell open${justCells.has(i)?' just':''}"><span class="num">${i+1}</span><span class="nm">${esc(nm)}</span></div>`;
+    const cls = al ? ' on' : '';   // 不標出自己的盒子，避免暴雷
+    const inner=`<span class="bow"></span><span class="tag">${i+1}</span>`;
+    return al ? `<button class="cell${cls}" data-i="${i}" aria-label="${i+1}">${inner}</button>` : `<div class="cell" aria-label="${i+1}">${inner}</div>`;
   }).join('');
 }
 
 function renderSide(){
-  if(!S){$('chain').textContent='還沒開始';$('left').textContent='—';$('log').innerHTML='<li class="mute">還沒有人送禮</li>';return;}
+  if(!S||!S.cells){$('chain').textContent=t('chainIdle');
+    const ps=players().slice().sort(zh);
+    $('leftTitle').textContent=t('leftTitle',ps.length);
+    $('left').innerHTML=ps.length?ps.map(n=>`<span class="chip">${esc(n)}</span>`).join(''):'—';
+    $('log').innerHTML=`<li class="mute">${t('logEmpty')}</li>`;return;}
   const rl=S.log.filter(x=>x.r===S.round);
-  if(S.phase==='pick' && !rl.length){$('chain').innerHTML=`<span class="chip s">${esc(S.starter)}</span><span class="arrow">等第一格被戳</span>`;}
+  if(S.phase==='pick' && !rl.length){$('chain').innerHTML=`<span class="chip s">${esc(S.starter)}</span><span class="arrow">${t('waitFirst')}</span>`;}
   else $('chain').innerHTML=rl.map(x=>`<span class="chip${x.from===S.starter?' s':''}">${esc(x.from)} → ${esc(x.to)}</span>`).join('');
   const left=G.hidden(S).map(i=>S.cells[i]).sort(zh);
-  $('leftTitle').textContent=`還沒送禮的人（${left.length}）`;
-  $('left').innerHTML=left.length?left.map(n=>`<span class="chip${n===S.starter?' s':''}">${esc(n)}</span>`).join(''):'全部都送完了';
-  $('log').innerHTML=S.log.length?S.log.slice().reverse().map(x=>`<li><span class="n">第 ${x.r} 輪・${x.cell} 格</span><span><b>${esc(x.from)}</b> → ${esc(x.to)}</span></li>`).join(''):'<li class="mute">還沒有人送禮</li>';
+  $('leftTitle').textContent=t('leftTitle',left.length);
+  $('left').innerHTML=left.length?left.map(n=>`<span class="chip${n===S.starter?' s':''}">${esc(n)}</span>`).join(''):t('leftDone');
+  $('log').innerHTML=S.log.length?S.log.slice().reverse().map(x=>`<li><span class="n">${t('logRow',x.r,x.cell)}</span><span><b>${esc(x.from)}</b> → ${esc(x.to)}</span></li>`).join(''):`<li class="mute">${t('logEmpty')}</li>`;
 }
 
-function renderFooter(){
+function renderBars(){
   const sel=$('me');
-  const names=S?S.cells.slice().sort(zh):[];
-  const want=['',...names].join('|');
+  const names=players().slice().sort(zh);
+  const want=[lang,...names].join('|');
   if(sel.dataset.k!==want){
-    sel.innerHTML='<option value="">（只看戰況）</option>'+names.map(n=>`<option>${esc(n)}</option>`).join('');
+    sel.innerHTML=`<option value="">${esc(t('meNone'))}</option>`+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
     sel.dataset.k=want;
   }
   sel.value=names.includes(me)?me:'';
+  const setupOpen = host && (!S || S.phase==='lobby');
   $('host').hidden=!host;
   $('hostBtn').hidden=!!S;
-  $('hostBtn').textContent=host?'關閉主持人模式':'我是主持人（開場設定）';
-  $('setup').hidden=!!S;
-  $('ctrl').hidden=!S;
+  $('hostBtn').textContent=host?t('hostOff'):t('hostOn');
+  $('setup').hidden=!setupOpen;
+  $('ctrl').hidden=!(host&&S);
   $('undoBtn').disabled=!(S&&S.hist&&S.hist.length);
+  if(setupOpen && S && S.phase==='lobby' && !$('names').value.trim()){
+    $('names').value=(S.roster||[]).join('\n'); refreshBoss(); if(S.boss) $('boss').value=S.boss;
+  }
 }
 
-function render(){calcHost();renderStatus();renderGrid();renderSide();renderFooter();}
+function render(){calcHost();renderStatus();renderGrid();renderSide();renderBars();}
 
 function spin(pool,who){
   const ov=$('spinOv'),el=$('spin');
-  if(!pool||!pool.length){return;}
-  ov.hidden=false;
+  if(!pool||!pool.length) return;
+  ov.hidden=false; $('spinCap').textContent=t('spinCap');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   let k=0,delay=60;
   const step=()=>{
-    if(reduce||delay>320){el.textContent=who;$('spinCap').textContent='第 '+S.round+' 輪起點';setTimeout(()=>{ov.hidden=true;$('spinCap').textContent='隨機抽下一輪起點…';},2200);return;}
+    if(reduce||delay>320){el.textContent=who;$('spinCap').textContent=t('spinDone',S?S.round:'');setTimeout(()=>{ov.hidden=true;},2200);return;}
     el.textContent=pool[k++%pool.length];delay*=1.12;setTimeout(step,delay);
   };
   step();
@@ -352,68 +535,86 @@ function spin(pool,who){
 $('grid').addEventListener('click',async e=>{
   const b=e.target.closest('button.cell'); if(!b||!canAct()) return;
   const i=+b.dataset.i;
-  if(!G.allowed(S).includes(i)){
-    toast(G.cellOf(S,S.picker)===i?'這格是你自己，不能戳':'這次不能戳這格，請看上方黃色說明');return;
-  }
-  const ok=await ask(`由 ${S.picker} 戳第 ${i+1} 格？`);
+  if(!G.allowed(S).includes(i)){toast(G.cellOf(S,S.picker)===i?t('tOwn'):t('tLock'));return;}
+  const ok=await ask(t('askPick',S.picker,i+1));
   if(!ok||!canAct()||!G.allowed(S).includes(i)) return;
   act(s=>G.pick(s,i));
 });
+$('spinOv').addEventListener('click',()=>{$('spinOv').hidden=true;});
 $('me').addEventListener('change',e=>{me=e.target.value;ls.set('pk_me',me);render();});
+$('lzh').addEventListener('click',()=>{lang='zh';ls.set('pk_lang',lang);staticText();render();});
+$('len').addEventListener('click',()=>{lang='en';ls.set('pk_lang',lang);staticText();render();});
 $('hostBtn').addEventListener('click',()=>{hostWant=!hostWant;ls.set('pk_host',hostWant?'1':'0');render();});
 function parseNames(){return $('names').value.split(/\n/).map(x=>x.trim()).filter(Boolean);}
 function refreshBoss(){
   const n=parseNames(),cur=$('boss').value;
-  $('boss').innerHTML='<option value="">（選一位）</option>'+n.map(x=>`<option>${esc(x)}</option>`).join('');
+  $('boss').innerHTML=`<option value="">${esc(t('bossPick'))}</option>`+n.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
   if(n.includes(cur)) $('boss').value=cur;
-  $('cnt').textContent=n.length?`共 ${n.length} 人`:'';
+  $('cnt').textContent=n.length?t('cnt',n.length):'';
 }
 $('names').addEventListener('input',refreshBoss);
-$('startBtn').addEventListener('click',async()=>{
+function checkSetup(needBoss){
   const n=parseNames(),boss=$('boss').value,err=$('setupErr');
-  const dup=n.filter((x,i)=>n.indexOf(x)!==i);
-  if(n.length<2){err.textContent='至少要 2 位玩家';return;}
-  if(dup.length){err.textContent='名字重複：'+[...new Set(dup)].join('、')+'（請加上姓氏或代號區分）';return;}
-  if(!boss){err.textContent='請選開場主管';return;}
+  const dup=[...new Set(n.filter((x,i)=>n.indexOf(x)!==i))];
   err.textContent='';
-  if(!(await ask(`用這 ${n.length} 位玩家開始，由 ${boss} 開場？`)))return;
-  if(!uid){err.textContent='還沒連上即時資料';return;}
-  const s=G.setup(n,boss);s.hist=[];s.host=uid;save(s);
+  if(n.length<2){err.textContent=t('errFew');return null;}
+  if(dup.length){err.textContent=t('errDup',dup.join('、'));return null;}
+  if(needBoss&&!boss){err.textContent=t('errBoss');return null;}
+  if(!uid){err.textContent=t('errConn');return null;}
+  return {n,boss};
+}
+$('pubBtn').addEventListener('click',async()=>{
+  const c=checkSetup(false); if(!c) return;
+  if(!(await ask(t('askPub',c.n.length))))return;
+  const lobby={v:2,phase:'lobby',roster:c.n,boss:c.boss||'',host:uid};
+  if(S) act(()=>lobby); else {lobby.hist=[];save(lobby);}
+});
+$('startBtn').addEventListener('click',async()=>{
+  const c=checkSetup(true); if(!c) return;
+  if(!(await ask(t('askStart',c.n.length,c.boss))))return;
+  if(S) act(()=>G.setup(c.n,c.boss)); else {const s=G.setup(c.n,c.boss);s.hist=[];s.host=uid;save(s);}
 });
 $('undoBtn').addEventListener('click',async()=>{
   if(!S||!S.hist||!S.hist.length)return;
-  if(!(await ask('復原上一步？')))return;
+  if(!(await ask(t('askUndo'))))return;
   const h=S.hist,p=JSON.parse(h[h.length-1]);p.hist=h.slice(0,-1);p.host=S.host;save(p);
 });
 $('resetBtn').addEventListener('click',async()=>{
-  if(!(await ask('確定要清掉目前的遊戲、重新設定？所有人的畫面都會回到開場。')))return;
-  if(ref){try{await dbRemove(ref);}catch(e){toast('沒有權限重設');}}
+  if(!(await ask(t('askReset'))))return;
+  if(ref){try{await dbRemove(ref);$('names').value='';refreshBoss();}catch(e){toast(t('tReset'));}}
 });
 
+staticText();
 render();
 
 function norm(n){
   if(!n) return null;
   const arr=x=>Array.isArray(x)?x:(x?Object.keys(x).sort((p,q)=>p-q).map(k=>x[k]):[]);
-  n.cells=arr(n.cells); n.open=arr(n.open); n.log=arr(n.log); n.hist=arr(n.hist); n.drawPool=arr(n.drawPool);
+  n.roster=arr(n.roster); n.hist=arr(n.hist);
+  if(n.phase==='lobby') return n;
+  n.cells=arr(n.cells); n.open=arr(n.open); n.log=arr(n.log); n.drawPool=arr(n.drawPool);
   n.open=n.cells.map((_,i)=>!!n.open[i]); n.last=n.last||null; n.drawAt=n.drawAt||0;
+  if(n.finale){n.finale.items=arr(n.finale.items);n.finale.lead=n.finale.lead||null;} else n.finale=null;
+  if(!n.roster.length) n.roster=n.cells.slice();
   return n;
 }
+function setConn(k){connState=k;$('conn').textContent=t(k);}
 (()=>{
   const cfg=window.FIREBASE_CONFIG||{};
-  if(!cfg.apiKey||!cfg.databaseURL){$('conn').textContent='・尚未設定';$('statusIn').innerHTML='<div class="big">還沒接上資料庫</div><div class="sub">請在 index.html 開頭的 FIREBASE_CONFIG 貼上 Firebase 設定。</div>';return;}
-  const timer=setTimeout(()=>{if(!loaded){$('conn').textContent='・連不上即時資料';$('statusIn').innerHTML='<div class="big">連不上即時戰況</div><div class="sub">請確認網路，再重新整理這一頁。</div>';}},10000);
+  if(!cfg.apiKey||!cfg.databaseURL){setConn('unset');errState='noConfig';render();return;}
+  setConn('connecting');
+  const timer=setTimeout(()=>{if(!loaded){setConn('noConn');errState='noConn';render();}},10000);
   const app=initializeApp(cfg), db=getDatabase(app), auth=getAuth(app);
   ref=dbRef(db,'game/state');
   onAuthStateChanged(auth,u=>{uid=u?u.uid:null;render();});
-  signInAnonymously(auth).catch(()=>toast('匿名登入失敗：請確認 Firebase 已開啟「匿名」登入'));
+  signInAnonymously(auth).catch(()=>toast(t('tAnon')));
   onValue(ref,snap=>{
     clearTimeout(timer);
-    loaded=true;$('conn').textContent='・即時同步中';
+    loaded=true;errState='';setConn('live');
     const n=norm(snap.val());
-    justCell=-1;
-    if(n&&prevOpen&&n.cells.length===prevOpen.length){n.open.forEach((o,i)=>{if(o&&!prevOpen[i])justCell=i;});}
-    prevOpen=n?n.open.slice():null;
+    justCells=new Set();
+    if(n&&n.open&&prevOpen&&n.open.length===prevOpen.length){n.open.forEach((o,i)=>{if(o&&!prevOpen[i])justCells.add(i);});}
+    prevOpen=n&&n.open?n.open.slice():null;
     S=n;
     render();
     if(S&&S.drawAt&&S.drawAt!==seenDraw){
@@ -422,9 +623,12 @@ function norm(n){
       if(fresh&&S.phase==='pick') spin(S.drawPool,S.starter);
     }
     firstSnap=false;
-  },e=>{$('conn').textContent='・同步中斷，請重新整理';});
+  },()=>{setConn('lost');});
 })();
 }
+</script>
+<script>
+{const s=document.getElementById('snow');if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let h='';for(let k=0;k<36;k++){const z=2+Math.random()*4;h+=`<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;--dx:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s;opacity:${(.4+Math.random()*.5).toFixed(2)}"></i>`;}s.innerHTML=h;}}
 </script>
 </body>
 </html>
