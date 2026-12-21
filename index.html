@@ -6,7 +6,7 @@
 <title>戳戳樂交換禮物</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Mountains+of+Christmas:wght@700&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0c3326;--bg2:#124532;--ink:#fbf3e4;--mute:#b9d2c4;--red:#c8102e;--red2:#9b0b22;--gold:#f4c95d;--gold2:#c9962b;--green:#1f7a4d;--cream:#fdf6e8;--pine:#0a2a1f;--card:rgba(255,255,255,.06);--line:rgba(244,201,93,.28)}
 *{box-sizing:border-box;min-width:0}
@@ -19,6 +19,9 @@ button:disabled{opacity:.4;cursor:default}
 .wrap{max-width:1000px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
 h2{font:700 22px/1.2 "LXGW WenKai TC","Noto Sans TC",serif;color:var(--gold);margin:0 0 12px}
 .mute{color:var(--mute)}
+/* 英文介面：先用英文字體，避免中文字體把 ’ “ ” 排成全形 */
+html:lang(en) body{font-family:"Nunito",system-ui,"Noto Sans TC",sans-serif}
+html:lang(en) :is(h2,#status .big,#status .swap,summary,#spin){font-family:"Nunito",system-ui,"Noto Sans TC",sans-serif;font-weight:800}
 .cane{height:10px;background:repeating-linear-gradient(-45deg,var(--cream) 0 10px,var(--red) 10px 20px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#snow{display:none}}
 </style>
