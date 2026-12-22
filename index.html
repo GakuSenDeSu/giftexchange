@@ -216,7 +216,7 @@ window.FIREBASE_CONFIG = {
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref as dbRef, onValue, set as dbSet, remove as dbRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getDatabase, ref as dbRef, onValue, set as dbSet, remove as dbRemove, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 {
 /*LOGIC-START*/
@@ -289,7 +289,7 @@ const B=n=>`<b class="gold">${esc(n)}</b>`;   // 名字（已跳脫）
 const I18N={
 zh:{
   t1:'戳戳樂',t2:'交換禮物',sub:'2026 耶誕聚餐・即時戰況',
-  connecting:'・連線中…',live:'・即時同步中',noConn:'・連不上即時資料',lost:'・同步中斷，請重新整理',unset:'・尚未設定',
+  connecting:'・連線中…',live:'・即時同步中',noConn:'・連不上即時資料',lost:'・同步中斷，請重新整理',unset:'・尚未設定',offline:'・離線中，連回後會自動更新',
   meLabel:'我是',meNone:'（只看戰況）',
   loading:'連線中…',noConfigBig:'還沒接上資料庫',noConfigSub:'請在 index.html 開頭的 FIREBASE_CONFIG 貼上 Firebase 設定。',
   noConnBig:'連不上即時戰況',noConnSub:'請確認網路，再重新整理這一頁。',
@@ -331,12 +331,12 @@ zh:{
   yes:'確定',no:'取消',
   askPick:(p,c)=>`由 ${p} 戳第 ${c} 盒？`,askPub:n=>`公布這 ${n} 位玩家的名單？大家就能先選自己是誰。`,askStart:(n,b)=>`用這 ${n} 位玩家開始，由 ${b} 開場？`,
   askUndo:'復原上一步？',askReset:'確定要清掉目前的遊戲、重新設定？所有人的畫面都會回到開場。',
-  tOwn:'這盒是你自己，請換一盒',tLock:'這次不能戳這盒',tPerm:'沒有寫入權限：請主持人幫你按',tConn:'還沒連上即時資料',tAnon:'匿名登入失敗：請確認 Firebase 已開啟「匿名」登入',tReset:'沒有權限重設',
+  tOwn:'這盒是你自己，請換一盒',tLock:'這次不能戳這盒',tPerm:'沒有寫入權限：請主持人幫你按',tConn:'還沒連上即時資料',tAnon:'匿名登入失敗：請確認 Firebase 已開啟「匿名」登入',tReset:'沒有權限重設',tOffline:'目前離線，連回網路後再戳',tStale:'畫面剛更新，請看一下最新狀況再操作',
   spinCap:'隨機抽下一輪起點…',spinDone:r=>`第 ${r} 輪起點`
 },
 en:{
   t1:'Poke-a-Box',t2:'Gift Exchange',sub:'2026 Christmas party · live board',
-  connecting:' · connecting…',live:' · live',noConn:' · can’t connect',lost:' · sync lost, please refresh',unset:' · not set up',
+  connecting:' · connecting…',live:' · live',noConn:' · can’t connect',lost:' · sync lost, please refresh',unset:' · not set up',offline:' · offline — will update when reconnected',
   meLabel:'I am',meNone:'(just watching)',
   loading:'Connecting…',noConfigBig:'Database not connected',noConfigSub:'Paste the Firebase settings into FIREBASE_CONFIG at the top of index.html.',
   noConnBig:'Can’t reach the live board',noConnSub:'Check your connection and refresh this page.',
@@ -378,7 +378,7 @@ en:{
   yes:'OK',no:'Cancel',
   askPick:(p,c)=>`${p} picks box ${c}?`,askPub:n=>`Publish this list of ${n} players so everyone can choose who they are?`,askStart:(n,b)=>`Start with ${n} players, ${b} goes first?`,
   askUndo:'Undo the last step?',askReset:'Clear this game and start over? Everyone’s screen goes back to the start.',
-  tOwn:'That’s your own box — please pick another',tLock:'That box can’t be picked right now',tPerm:'No permission — ask the host to tap for you',tConn:'Not connected yet',tAnon:'Anonymous sign-in failed: enable “Anonymous” in Firebase',tReset:'No permission to reset',
+  tOwn:'That’s your own box — please pick another',tLock:'That box can’t be picked right now',tPerm:'No permission — ask the host to tap for you',tConn:'Not connected yet',tAnon:'Anonymous sign-in failed: enable “Anonymous” in Firebase',tReset:'No permission to reset',tOffline:'You’re offline — tap again once reconnected',tStale:'The board just changed — check it and try again',
   spinCap:'Drawing the next starter…',spinDone:r=>`Round ${r} starter`
 }};
 
@@ -387,7 +387,7 @@ const t=(k,...a)=>{const v=I18N[lang][k]??I18N.zh[k];return typeof v==='function
 const zh=(a,b)=>a.localeCompare(b,lang==='zh'?'zh-Hant':'en');
 
 let S=null, loaded=false, ref=null, uid=null, hostWant=ls.get('pk_host')==='1', host=false, me=ls.get('pk_me')||'';
-let seenDraw=null, firstSnap=true, prevOpen=null, justCells=new Set(), connState='connecting', errState='';
+let online=true, seenDraw=null, firstSnap=true, prevOpen=null, justCells=new Set(), connState='connecting', errState='';
 function calcHost(){host = S ? (!!uid && S.host===uid) : hostWant;}
 const players=()=>S?(S.roster||S.cells||[]):[];
 
@@ -405,9 +405,21 @@ function save(n){
   return saving;
 }
 function strip(s){const c=G.clone(s);delete c.hist;return c;}
+// 每次操作都以伺服器上的最新狀態重新驗證（斷線、兩支手機同時按都不會互相蓋掉）
+function tx(update){
+  if(!ref){toast(t('tConn'));return Promise.resolve();}
+  if(!online){toast(t('tOffline'));return Promise.resolve();}
+  let why='';
+  return runTransaction(ref,cur=>{
+    why='';
+    const s=norm(cur); if(!s){why='stale';return;}
+    try{return update(s);}catch(e){why=e==='stale'?'stale':'lock';return;}
+  },{applyLocally:false}).then(r=>{
+    if(!r.committed) toast(why==='lock'?t('tLock'):t('tStale'));
+  }).catch(()=>toast(t('tPerm')));
+}
 function act(fn){
-  try{const base=strip(S);const n=fn(G.clone(base));n.host=S.host;n.hist=[...((S&&S.hist)||[]).slice(-14),JSON.stringify(base)];return save(n);}
-  catch(e){toast(t('tLock'));}
+  return tx(s=>{const base=strip(s);const n=fn(G.clone(base));n.host=s.host;n.hist=[...(s.hist||[]).slice(-14),JSON.stringify(base)];return n;});
 }
 
 function staticText(){
@@ -468,7 +480,7 @@ function renderStatus(){
   const b=$('drawBtn'); if(b) b.onclick=async()=>{b.disabled=true;await act(s=>G.draw(s));};
 }
 
-function canAct(){return S && S.phase==='pick' && (host || (me && me===S.picker));}
+function canAct(){return online && S && S.phase==='pick' && (host || (me && me===S.picker));}
 
 function renderGrid(){
   const g=$('grid');
@@ -541,7 +553,8 @@ $('grid').addEventListener('click',async e=>{
   if(!G.allowed(S).includes(i)){toast(G.cellOf(S,S.picker)===i?t('tOwn'):t('tLock'));return;}
   const ok=await ask(t('askPick',S.picker,i+1));
   if(!ok||!canAct()||!G.allowed(S).includes(i)) return;
-  act(s=>G.pick(s,i));
+  const p=S.picker;
+  act(s=>{if(s.picker!==p||s.phase!=='pick') throw 'stale'; return G.pick(s,i);});
 });
 $('spinOv').addEventListener('click',()=>{$('spinOv').hidden=true;});
 $('me').addEventListener('change',e=>{me=e.target.value;ls.set('pk_me',me);render();});
@@ -580,7 +593,7 @@ $('startBtn').addEventListener('click',async()=>{
 $('undoBtn').addEventListener('click',async()=>{
   if(!S||!S.hist||!S.hist.length)return;
   if(!(await ask(t('askUndo'))))return;
-  const h=S.hist,p=JSON.parse(h[h.length-1]);p.hist=h.slice(0,-1);p.host=S.host;save(p);
+  tx(s=>{if(!s.hist.length) throw 0;const h=s.hist,p=JSON.parse(h[h.length-1]);p.hist=h.slice(0,-1);p.host=s.host;return p;});
 });
 $('resetBtn').addEventListener('click',async()=>{
   if(!(await ask(t('askReset'))))return;
@@ -610,10 +623,18 @@ function setConn(k){connState=k;$('conn').textContent=t(k);}
   const app=initializeApp(cfg), db=getDatabase(app), auth=getAuth(app);
   ref=dbRef(db,'game/state');
   onAuthStateChanged(auth,u=>{uid=u?u.uid:null;render();});
+  let firstConn=true;
+  onValue(dbRef(db,'.info/connected'),c=>{
+    online=!!c.val();
+    if(firstConn&&!online){firstConn=false;return;}   // 剛開頁面時先是 false，不用提示
+    firstConn=false;
+    if(loaded) setConn(online?'live':'offline');
+    render();
+  });
   signInAnonymously(auth).catch(()=>toast(t('tAnon')));
   onValue(ref,snap=>{
     clearTimeout(timer);
-    loaded=true;errState='';setConn('live');
+    loaded=true;errState='';setConn(online?'live':'offline');
     const n=norm(snap.val());
     justCells=new Set();
     if(n&&n.open&&prevOpen&&n.open.length===prevOpen.length){n.open.forEach((o,i)=>{if(o&&!prevOpen[i])justCells.add(i);});}
